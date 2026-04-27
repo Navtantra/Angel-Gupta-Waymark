@@ -1,0 +1,232 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+         <link rel="stylesheet" href="design.css">
+         <title>Waymark</title>
+
+    </head>
+    <body>
+        <style>
+  h1 {
+    text-align: center;
+    color: #FDE5D4;
+    font-family: Arial, sans-serif;
+  }
+  h2 {
+    text-align: center;
+    color: #f7caaa;
+    font-family: Arial, sans-serif;
+  }
+</style>
+
+<h1><b>Waymark:Your AI Study Companion/Tracker</b></h1>
+<h2><i>Master your mind, not just your notes.</i></h2>
+<p>Studying is a journey, but you don't have to walk it alone. Waymark is a human-centric study sanctuary designed to bridge the gap between information and understanding. 
+    By combining high-level AI intelligence with a warm, intuitive interface,Waymark transforms your messy notes into a structured roadmap for success. 
+    It doesn’t just track your time—it protects your focus and nurtures your growth.Learning isn't just about the destination; it’s about the journey. Waymark is your digital navigator in the world of education.
+     We’ve replaced the chaos of scattered notes and looming deadlines with a clean, human-centric "Compass" that guides you through your syllabus.
+     Waymark doesn't just store data—it understands your context, protects your time, and ensures you never lose your way in a difficult subject.</p>
+<h1 style="text-align: centre;"><u>-The Ecosystem of Waymark-</u></h1>
+<h2 style="text-align: left;">1. The Compass (AI Context & Extraction):</h2>
+<p>In the sea of information, Waymark finds the direction. Our AI doesn't just read—it interprets.</p>
+<p>1. Semantic Summaries: Upload long-form lectures or complex papers; Waymark distills them into a coherent narrative that captures the true essence of the topic.</p>
+
+<p>2. The "Vital Few" Extraction: Instantly receive Key Points and Solutions for the hardest concepts, ensuring you spend your energy where it actually counts.</p>
+
+<p>3. Contextual Intelligence: Waymark organizes your material by how it relates to other topics, creating a web of knowledge rather than a list of facts.</p>
+
+<h2 style="text-align: left;">2.The Map (The Adaptive Architect):</h2>
+<p>A study plan shouldn't be a rigid cage; it should be a living roadmap.</p>
+<p>1. The Exam Horizon: Input your subjects and target dates. Waymark reverse-engineers the timeline, creating a daily and weekly planner that adapts to your life.</p>
+<p>2. Flexible Durations: Whether you have a 15-minute gap or a 4-hour deep-work block, Waymark identifies the best task for that specific window of time.</p>
+<p>3. Visual Milestones: See your progress through a stunning, interactive dashboard that turns "studying" into a rewarding visual climb.</p>
+<h2 style="text-align: left;">3. The Guide (The Socratic Doubt Solver):</h2>
+<p>Confusion is just a sign that you're about to grow. Waymark’s Guide is there to push you over the edge.</p>
+<p>1. Note-Linked Solutions: Stuck? Ask the Guide. It searches your specific notes to explain the answer using the logic and language your own materials provided.</p>
+<p>2. Deep Dialogue: It’s not just a chatbot; it’s a conversation. The AI helps you bridge the gap between "I don't get it" and "I've got it."</p>
+<p>3. Active Recall Quizzing: The Guide turns your doubts into flashcards and mini-quizzes, ensuring that once a problem is solved, it stays solved.</p>
+<div style="margin-top: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 12px; font-family: sans-serif;">
+    <h3>Waymark AI: The Compass</h3>
+    <p>Paste your text below to distill the "Vital Few" points.</p>
+    
+    <textarea id="aiInput" style="width: 100%; height: 100px; border-radius: 8px; border: 1px solid #ccc; padding: 10px;" placeholder="Paste lecture notes or complex papers here..."></textarea>
+    
+    <button type="button" class="custom-button" onclick="processWithAI()" style="margin-top: 10px;">
+        Generate Summary
+    </button>
+
+    <div id="resultBox" style="display:none; margin-top: 20px; padding: 15px; background-color: #f4fdf4; border-left: 5px solid #4CAF50;">
+        <strong>Waymark AI Result:</strong>
+        <p id="aiOutput"></p>
+    </div>
+</div>
+
+<script>
+    function processWithAI() {
+        const input = document.getElementById('aiInput').value;
+        const resultBox = document.getElementById('resultBox');
+        const aiOutput = document.getElementById('aiOutput');
+
+        if(input.trim() === "") {
+            alert("Please paste some text first!");
+            return;
+        }
+
+        // Show the box and a loading message
+        resultBox.style.display = "block";
+        aiOutput.innerText = "Analyzing text and extracting the 'Vital Few'...";
+
+        // NOTE: Without a paid API key and a server, we can't get a "real" live response here.
+        // For a pure HTML prototype, we simulate the 'distillation' process:
+        setTimeout(() => {
+            aiOutput.innerHTML = "<em>(Note: To get live AI answers, you must connect a 'Backend' API key. For now, here is a demo of how Waymark would distill this):</em><br><br><strong>Summary:</strong> " + input.substring(0, 100) + "... [Distilled for Clarity]";
+        }, 1500);
+    }
+</script>
+<div style="max-width: 800px; margin: 40px auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    
+    <div style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 15px; background-color: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px;">
+        <h3 style="color: #4CAF50; margin-top: 0;">🧭 The Compass: AI Distiller</h3>
+        <p style="font-size: 14px; color: #666;">Paste your notes below to extract the "Vital Few" concepts.</p>
+        
+        <textarea id="aiInput" style="width: 100%; height: 100px; border-radius: 8px; border: 1px solid #ddd; padding: 12px; box-sizing: border-box; font-family: inherit;" placeholder="Paste lecture notes or text here..."></textarea>
+        
+        <button type="button" class="custom-button" onclick="runDistiller()" style="margin-top: 15px; width: 100%;">
+            Distill Information
+        </button>
+
+        <div id="aiResult" style="display:none; margin-top: 20px; padding: 15px; background-color: #f1f8e9; border-left: 5px solid #4CAF50; border-radius: 4px;">
+            <strong style="color: #2e7d32;">Waymark Insights:</strong>
+            <p id="aiText" style="line-height: 1.6; color: #333;"></p>
+        </div>
+    </div>
+
+    <div style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 15px; background-color: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h3 style="color: #4CAF50; margin-top: 0;">📊 Study Progress Tracker</h3>
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+            <input type="text" id="subject" placeholder="Subject" style="flex: 2; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+            <input type="number" id="hours" placeholder="Hours" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+            <button type="button" class="custom-button" onclick="saveSession()">Add Log</button>
+        </div>
+
+        <ul id="logList" style="list-style: none; padding: 0; max-height: 200px; overflow-y: auto;">
+            </ul>
+        
+        <div style="margin-top: 20px; padding-top: 15px; border-top: 2px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: bold; font-size: 18px;">Total Time: <span id="totalHrs" style="color: #4CAF50;">0</span> hrs</span>
+            <button onclick="clearAll()" style="background: none; border: none; color: #999; cursor: pointer; font-size: 12px; text-decoration: underline;">Clear All</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- AI DISTILLER LOGIC ---
+    function runDistiller() {
+        const input = document.getElementById('aiInput').value;
+        if(!input) return alert("Please enter text first!");
+        
+        const resBox = document.getElementById('aiResult');
+        const resText = document.getElementById('aiText');
+        
+        resBox.style.display = "block";
+        resText.innerHTML = "<em>Analyzing and simplifying...</em>";
+
+        // Simulated AI logic for local HTML version
+        setTimeout(() => {
+            resText.innerHTML = "<strong>Core Concept Identified:</strong> " + input.split('.')[0] + ".<br><br><strong>Action Item:</strong> Focus on the relationship between these key terms to build structural knowledge.";
+        }, 1000);
+    }
+
+    // --- TRACKER LOGIC (Local Storage) ---
+    function saveSession() {
+        const sub = document.getElementById('subject').value;
+        const hr = document.getElementById('hours').value;
+        if(!sub || !hr) return;
+
+        const session = { sub, hr: parseFloat(hr) };
+        let history = JSON.parse(localStorage.getItem('waymark_data')) || [];
+        history.push(session);
+        localStorage.setItem('waymark_data', JSON.stringify(history));
+        
+        document.getElementById('subject').value = '';
+        document.getElementById('hours').value = '';
+        updateUI();
+    }
+
+    function updateUI() {
+        const list = document.getElementById('logList');
+        const totalDisp = document.getElementById('totalHrs');
+        let history = JSON.parse(localStorage.getItem('waymark_data')) || [];
+        
+        list.innerHTML = history.map((item, i) => `
+            <li style="display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid #eee;">
+                <span><strong>${item.sub}</strong></span>
+                <span>${item.hr} hrs</span>
+            </li>
+        `).reverse().join('');
+
+        const total = history.reduce((sum, item) => sum + item.hr, 0);
+        totalDisp.innerText = total.toFixed(1);
+    }
+
+    function clearAll() {
+        if(confirm("Delete all study logs?")) {
+            localStorage.removeItem('waymark_data');
+            updateUI();
+        }
+    }
+
+    // Initialize UI on load
+    updateUI();
+</script>
+<div style="max-width: 800px; margin: 40px auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <div style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 15px; background-color: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h3 style="color: #4CAF50; margin-top: 0;">❓ Waymark Doubt Solver</h3>
+        <p style="font-size: 14px; color: #666;">Stuck on a specific problem? Ask your question below for a step-by-step breakdown.</p>
+        
+        <input type="text" id="doubtInput" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box;" placeholder="e.g. Why is the sky blue? or Solve 2x + 5 = 15">
+        
+        <button type="button" class="custom-button" onclick="solveDoubt()" style="margin-top: 15px; width: 100%;">
+            Solve My Doubt
+        </button>
+
+        <div id="doubtResult" style="display:none; margin-top: 20px; padding: 15px; background-color: #fff9c4; border-left: 5px solid #fbc02d; border-radius: 4px;">
+            <strong style="color: #f57f17;">Solution Breakdown:</strong>
+            <div id="doubtText" style="line-height: 1.6; color: #333; margin-top: 10px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function solveDoubt() {
+        const question = document.getElementById('doubtInput').value;
+        if(!question) return alert("Please type your question first!");
+        
+        const resBox = document.getElementById('doubtResult');
+        const resText = document.getElementById('doubtText');
+        
+        resBox.style.display = "block";
+        resText.innerHTML = "<em>Waymark AI is thinking...</em>";
+
+        // Simulated Doubt Solving Logic
+        setTimeout(() => {
+            // Simple logic to make the simulation feel "real"
+            let response = "";
+            if(question.toLowerCase().includes("sky blue")) {
+                response = "<strong>Step 1:</strong> Sunlight reaches Earth's atmosphere.<br><strong>Step 2:</strong> Blue light is scattered more than other colors because it travels as shorter, smaller waves (Rayleigh scattering).<br><strong>Conclusion:</strong> That's why we see a blue sky!";
+            } else if (question.includes("=")) {
+                response = "<strong>Step 1:</strong> Isolate the variable term by subtracting constants.<br><strong>Step 2:</strong> Divide by the coefficient of x.<br><strong>Result:</strong> Your equation has been simplified based on algebraic principles.";
+            } else {
+                response = "I've analyzed your question: '<em>" + question + "</em>'.<br><br><strong>Key Insight:</strong> This problem relates to fundamental principles in your subject. To solve it, start by identifying your known variables and applying the core formula discussed in your recent notes.";
+            }
+            resText.innerHTML = response;
+        }, 1200);
+    }
+</script>
+<h2>Your Journey, Guided.</h2>
+<h3 style="text-align: center;">The road to mastery is rarely a straight line—it’s a climb through complex ideas, late nights, and the quiet pressure of big goals.</h3> 
+<h3 style="text-align: center;">Waymark was built to ensure that even on the hardest days, you never feel lost. We don’t just want you to work harder; we want you to work clearer.</h3>
+<h3 style="text-align: center;">By turning your notes into insights and your deadlines into a roadmap, Waymark transforms the weight of studying into the momentum of progress.</h3>
+<h2>Your potential is the destination. Let’s map the way together.</h2>
+    </body> 
